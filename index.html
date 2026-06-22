@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Mario English Quest - 2°E</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Sniglet:wght@800&display=swap');
+
+        body {
+            background-color: #5c94fc; /* Azul cielo clásico de Mario */
+            background-image: url('https://www.transparenttextures.com/patterns/8-bit-brick.png');
+            color: #333;
+            font-family: 'Sniglet', cursive;
+            font-size: 1.2rem;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            background-color: #e52521; /* Rojo Mario */
+            border: 4px solid #000;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 0 #b3100e;
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 30px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            color: #fbd000; /* Dorado Moneda */
+            font-size: 1.6rem;
+            margin: 10px 0;
+            text-shadow: 4px 4px 0 #000;
+            line-height: 1.5;
+        }
+
+        .subtitle {
+            font-family: 'Press Start 2P', cursive;
+            color: #fff;
+            font-size: 0.7rem;
+            margin-top: 10px;
+        }
+
+        .mario-banner {
+            height: 80px;
+            margin-bottom: 10px;
+        }
+
+        .exam-container {
+            max-width: 800px;
+            width: 100%;
+            background-color: #fff;
+            border: 4px solid #000;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 0 rgba(0,0,0,0.15);
+            box-sizing: border-box;
+        }
+
+        .section-title {
+            font-family: 'Press Start 2P', cursive;
+            background-color: #43b047; /* Verde Luigi */
+            color: white;
+            padding: 12px;
+            font-size: 0.9rem;
+            border: 3px solid #000;
+            border-radius: 8px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            box-shadow: 3px 3px 0 #000;
+        }
+
+        .question-card {
+            background-color: #f9f9f9;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #002fbe;
+        }
+
+        /* Opciones Múltiples */
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            background-color: #fff;
+            border: 2px solid #000;
+            border-radius: 8px;
+            padding: 10px 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #fbeaa0;
+        }
+
+        input[type="radio"] {
+            accent-color: #e52521;
+            transform: scale(1.2);
+        }
+
+        /* Inputs de Texto */
+        input[type="text"] {
+            width: 100%;
+            max-width: 300px;
+            padding: 8px 12px;
+            font-size: 1.1rem;
+            border: 2px solid #000;
+            border-radius: 6px;
+            font-family: 'Sniglet', cursive;
+            box-sizing: border-box;
+        }
+
+        /* Retroalimentación Visual */
+        .feedback {
+            margin-top: 12px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 1rem;
+            display: none;
+            font-weight: bold;
+        }
+
+        .feedback.correct {
+            display: block;
+            background-color: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .feedback.incorrect {
+            display: block;
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .feedback-icon {
+            width: 24px;
+            height: 24px;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        /* Botón de envío */
+        .submit-btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-mario {
+            font-family: 'Press Start 2P', cursive;
+            background-color: #fbd000;
+            color: #000;
+            border: 4px solid #000;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b89200;
+            transition: all 0.1s;
+        }
+
+        .btn-mario:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0 #b89200;
+        }
+
+        /* Panel de Resultados Finales */
+        .results-panel {
+            display: none;
+            background-color: #fff;
+            border: 4px solid #fbd000;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+            box-shadow: 0 8px 0 #000;
+        }
+
+        .score-text {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2rem;
+            color: #e52521;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img class="mario-banner" src="https://upload.wikimedia.org/wikipedia/commons/0/05/Super_Mario_Bros._Logo.svg" alt="Super Mario Logo">
+        <h1>WORLD EXPLORERS QUEST</h1>
+        <div class="subtitle">ENGLISH EVALUATION - LEVEL 2°E</div>
+    </header>
+
+    <div class="exam-container">
+        <form id="quiz-form">
+            
+            <!-- PARTE 1 -->
+            <div class="section-title">PART I: MULTIPLE CHOICE</div>
+
+            <!-- Q1 -->
+            <div class="question-card" id="q1-box">
+                <div class="question-text">1. If you are from France, your nationality is...</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q1" value="a"> a) Frenchy</label>
+                    <label class="option-label"><input type="radio" name="q1" value="b"> b) France</label>
+                    <label class="option-label"><input type="radio" name="q1" value="c"> c) French</label>
+                </div>
+                <div class="feedback" id="f1"></div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question-card" id="q2-box">
+                <div class="question-text">2. Mount Fuji is a famous landmark located _______ Japan.</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q2" value="a"> a) on</label>
+                    <label class="option-label"><input type="radio" name="q2" value="b"> b) in</label>
+                    <label class="option-label"><input type="radio" name="q2" value="c"> c) at</label>
+                </div>
+                <div class="feedback" id="f2"></div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question-card" id="q3-box">
+                <div class="question-text">3. Before you board the international flight, you must show your _______ at the security gate.</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q3" value="a"> a) passport</label>
+                    <label class="option-label"><input type="radio" name="q3" value="b"> b) credit card</label>
+                    <label class="option-label"><input type="radio" name="q3" value="c"> c) map</label>
+                </div>
+                <div class="feedback" id="f3"></div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question-card" id="q4-box">
+                <div class="question-text">4. London is the capital city _______ the United Kingdom.</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q4" value="a"> a) for</label>
+                    <label class="option-label"><input type="radio" name="q4" value="b"> b) to</label>
+                    <label class="option-label"><input type="radio" name="q4" value="c"> c) of</label>
+                </div>
+                <div class="feedback" id="f4"></div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question-card" id="q5-box">
+                <div class="question-text">5. Tokyo is known for being a very _______ city, with millions of people walking through its streets every day.</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q5" value="a"> a) quiet</label>
+                    <label class="option-label"><input type="radio" name="q5" value="b"> b) crowded</label>
+                    <label class="option-label"><input type="radio" name="q5" value="c"> c) empty</label>
+                </div>
+                <div class="feedback" id="f5"></div>
+            </div>
+
+            <!-- Q6 -->
+            <div class="question-card" id="q6-box">
+                <div class="question-text">6. If you travel to Egypt, you can explore the ancient _______ built thousands of years ago.</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q6" value="a"> a) pyramids</label>
+                    <label class="option-label"><input type="radio" name="q6" value="b"> b) skyscrapers</label>
+                    <label class="option-label"><input type="radio" name="q6" value="c"> c) rainforests</label>
+                </div>
+                <div class="feedback" id="f6"></div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="question-card" id="q7-box">
+                <div class="question-text">7. People who live in Brazil officially speak _______.</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q7" value="a"> a) Brazilian</label>
+                    <label class="option-label"><input type="radio" name="q7" value="b"> b) Spanish</label>
+                    <label class="option-label"><input type="radio" name="q7" value="c"> c) Portuguese</label>
+                </div>
+                <div class="feedback" id="f7"></div>
+            </div>
+
+            <!-- Q8 -->
+            <div class="question-card" id="q8-box">
+                <div class="question-text">8. Australia is a very unique place because it is both a country and a _______.</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q8" value="a"> a) city</label>
+                    <label class="option-label"><input type="radio" name="q8" value="b"> b) continent</label>
+                    <label class="option-label"><input type="radio" name="q8" value="c"> c) village</label>
+                </div>
+                <div class="feedback" id="f8"></div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question-card" id="q9-box">
+                <div class="question-text">9. To buy souvenirs in New York or Los Angeles, you need to use American _______.</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q9" value="a"> a) euros</label>
+                    <label class="option-label"><input type="radio" name="q9" value="b"> b) pounds</label>
+                    <label class="option-label"><input type="radio" name="q9" value="c"> c) dollars</label>
+                </div>
+                <div class="feedback" id="f9"></div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question-card" id="q10-box">
+                <div class="question-text">10. "Have you ever _______ to Canada?" / "Yes, I went to Toronto last year."</div>
+                <div class="options-container">
+                    <label class="option-label"><input type="radio" name="q10" value="a"> a) been</label>
+                    <label class="option-label"><input type="radio" name="q10" value="b"> b) gone</label>
+                    <label class="option-label"><input type="radio" name="q10" value="c"> c) visited</label>
+                </div>
+                <div class="feedback" id="f10"></div>
+            </div>
+
+
+            <!-- PARTE 2 -->
+            <div class="section-title">PART II: FILL IN THE BLANK</div>
+
+            <!-- Q11 -->
+            <div class="question-card" id="q11-box">
+                <div class="question-text">11. People who are born in Germany are called _______________.</div>
+                <input type="text" id="q11" autocomplete="off" placeholder="Your answer...">
+                <div class="feedback" id="f11"></div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="question-card" id="q12-box">
+                <div class="question-text">12. Rome is the historic capital city of _______________.</div>
+                <input type="text" id="q12" autocomplete="off" placeholder="Your answer...">
+                <div class="feedback" id="f12"></div>
+            </div>
+
+            <!-- Q13 -->
+            <div class="question-card" id="q13-box">
+                <div class="question-text">13. The Sahara is a massive, hot and sandy _______________ located in Africa.</div>
+                <input type="text" id="q13" autocomplete="off" placeholder="Your answer...">
+                <div class="feedback" id="f13"></div>
+            </div>
+
+            <!-- Q14 -->
+            <div class="question-card" id="q14-box">
+                <div class="question-text">14. Russia is the _______________ country in the world by land area.</div>
+                <input type="text" id="q14" autocomplete="off" placeholder="Your answer...">
+                <div class="feedback" id="f14"></div>
+            </div>
+
+            <!-- Q15 -->
+            <div class="question-card" id="q15-box">
+                <div class="question-text">15. To travel to another country by plane, you need to arrive at the _______________ two hours early.</div>
+                <input type="text" id="q15" autocomplete="off" placeholder="Your answer...">
+                <div class="feedback" id="f15"></div>
+            </div>
+
+            <!-- Q16 -->
+            <div class="question-card" id="q16-box">
+                <div class="question-text">16. Tacos, mariachi music, and Day of the Dead are traditional elements of _______________ culture.</div>
+                <input type="text" id="q16" autocomplete="off" placeholder="Your answer...">
+                <div class="feedback" id="f16"></div>
+            </div>
+
+            <!-- Q17 -->
+            <div class="question-card" id="q17-box">
+                <div class="question-text">17. The Amazon rainforest is located in South _______________.</div>
+                <input type="text" id="q17" autocomplete="off" placeholder="Your answer...">
+                <div class="feedback" id="f17"></div>
+            </div>
+
+            <!-- Q18 -->
+            <div class="question-card" id="q18-box">
+                <div class="question-text">18. "Where are you _______________?" / "I am from Mexico."</div>
+                <input type="text" id="q18" autocomplete="off" placeholder="Your answer...">
+                <div class="feedback" id="f18"></div>
+            </div>
+
+            <!-- Q19 -->
+            <div class="question-card" id="q19-box">
+                <div class="question-text">19. Sushi and ramen originally come from the country of _______________.</div>
+                <input type="text" id="q19" autocomplete="off" placeholder="Your answer...">
+                <div class="feedback" id="f19"></div>
+            </div>
+
+            <!-- Q20 -->
+            <div class="question-card" id="q20-box">
+                <div class="question-text">20. Canada is located to the _______________ of the United States on the map.</div>
+                <input type="text" id="q20" autocomplete="off" placeholder="Your answer...">
+                <div class="feedback" id="f120"></div> <!-- ID unificado para JS -->
+            </div>
+
+            <div class="submit-btn-container">
+                <button type="button" class="btn-mario" onclick="checkQuest()">COURSE CLEAR! (SUBMIT)</button>
+            </div>
+        </form>
+
+        <div class="results-panel" id="results">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Super_Mushroom_-_New_Super_Mario_Bros._U_Deluxe.png" width="60" alt="Mushroom">
+            <h2>STAGE CLEAR!</h2>
+            <div class="score-text" id="score-display">SCORE: 0 / 100 PTS</div>
+            <p id="evaluation-comment"></p>
+        </div>
+    </div>
+
+    <script>
+        function checkQuest() {
+            let correctAnswers = 0;
+            
+            // Íconos visuales de retroalimentación
+            const iconCoin = "🪙 ";
+            const iconBowser = "🐢 ";
+
+            // Respuestas correctas Parte 1
+            const p1Answers = { q1: "c", q2: "b", q3: "a", q4: "c", q5: "b", q6: "a", q7: "c", q8: "b", q9: "c", q10: "a" };
+            
+            // Retroalimentación pedagógica en caso de error
+            const p1Feedback = {
+                q1: "Mamma Mia! Remember: The country is 'France', but the language/nationality is 'French'.",
+                q2: "Oops! We use the preposition 'in' for countries and large regions (in Japan).",
+                q3: "Watch out! A 'passport' is the official global ID document required at airports.",
+                q4: "Bowsers trap! We say 'capital city OF [Country]' to show possession.",
+                q5: "Oh no! 'Crowded' means full of people, like Tokyo's busy crosswalks.",
+                q6: "Missed! Egypt is world-famous for its ancient, triangular stone 'pyramids'.",
+                q7: "Incorrect! In Brazil, the official and national language is Portuguese.",
+                q8: "Too bad! Australia is unique because it is a country and a whole 'continent'.",
+                q9: "Wrong coin! The official currency of the United States is the 'dollar'.",
+                q10: "Incorrect structure! We use 'Have you ever been to...' to talk about life travels."
+            };
+
+            // VALIDAR PARTE 1
+            for (let i = 1; i <= 10; i++) {
+                const qName = "q" + i;
+                const selected = document.querySelector(`input[name="${qName}"]:checked`);
+                const feedbackDiv = document.getElementById("f" + i);
+                const questionBox = document.getElementById(qName + "-box");
+
+                if (selected && selected.value === p1Answers[qName]) {
+                    correctAnswers++;
+                    feedbackDiv.className = "feedback correct";
+                    feedbackDiv.innerHTML = iconCoin + "Correct! +5 points.";
+                    questionBox.style.borderColor = "#43b047";
+                } else {
+                    feedbackDiv.className = "feedback incorrect";
+                    feedbackDiv.innerHTML = iconBowser + p1Feedback[qName];
+                    questionBox.style.borderColor = "#e52521";
+                }
+            }
+
+            // VALIDAR PARTE 2 (Las respuestas se limpian de espacios y se pasan a minúsculas)
+            const checkP2 = (id, validAnswers, errorMsg) => {
+                const value = document.getElementById(id).value.trim().toLowerCase();
+                // Si la pregunta 20 tiene ID diferente en el HTML por el div de feedback
+                const feedbackDiv = id === "q20" ? document.getElementById("f120") : document.getElementById("f" + id.substring(1));
+                const questionBox = document.getElementById(id + "-box");
+
+                if (validAnswers.includes(value)) {
+                    correctAnswers++;
+                    feedbackDiv.className = "feedback correct";
+                    feedbackDiv.innerHTML = iconCoin + "Correct! +5 points.";
+                    questionBox.style.borderColor = "#43b047";
+                } else {
+                    feedbackDiv.className = "feedback incorrect";
+                    feedbackDiv.innerHTML = iconBowser + errorMsg;
+                    questionBox.style.borderColor = "#e52521";
+                }
+            };
+
+            checkP2("q11", ["germans"], "Remember plural: People born in Germany are 'Germans'.");
+            checkP2("q12", ["italy"], "Capital letter needed in mind! Rome is the capital of 'Italy'.");
+            checkP2("q13", ["desert"], "Spelling check! A sandy, dry land is a 'desert' (with one 's').");
+            checkP2("q14", ["biggest", "largest"], "Grammar rule! Russia is the 'biggest' or 'largest' country.");
+            checkP2("q15", ["airport"], "Vocabulary: You go to the 'airport' to take an international flight.");
+            checkP2("q16", ["mexican"], "Culture element: Mariachi and tacos belong to 'Mexican' culture.");
+            checkP2("q17", ["america"], "Geography: Brazil and the Amazon belong to South 'America'.");
+            checkP2("q18", ["from"], "Key structure: The standard question is 'Where are you from?'.");
+            checkP2("q19", ["japan"], "Origin: Sushi and ramen are iconic dishes from 'Japan'.");
+            checkP2("q20", ["north"], "Map reading: Canada is located directly 'north' of the USA.");
+
+            // Mostrar Resultados Finales (Cada pregunta vale 5 puntos para sumar 100)
+            const finalScore = correctAnswers * 5;
+            document.getElementById("score-display").innerText = "SCORE: " + finalScore + " / 100 PTS";
+            
+            const comment = document.getElementById("evaluation-comment");
+            if(finalScore >= 90) {
+                comment.innerHTML = "🏆 <strong>SUPER MARIO STATUS!</strong> Excellent job, hero! You mastered the map!";
+                comment.style.color = "#43b047";
+            } else if(finalScore >= 70) {
+                comment.innerHTML = "🍄 <strong>GOOD QUEST!</strong> You passed the level, but check the feedback to improve!";
+                comment.style.color = "#fbd000";
+            } else {
+                comment.innerHTML = "💀 <strong>GAME OVER!</strong> Bowser took your stars. Review the rules and try again!";
+                comment.style.color = "#e52521";
+            }
+
+            document.getElementById("results").style.display = "block";
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
